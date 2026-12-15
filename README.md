@@ -4,17 +4,12 @@ Recover the first **5 accounts** from the [Qubic MetaMask Snap](https://github.c
 
 **12 or 24 English words → 5 private Qubic seeds** · 55 letters each
 
-> [!WARNING]
-> **Last resort only.** If the Snap still works, use it to move funds to a new wallet.
->
-> Your phrase can unlock assets on other networks. Never share it or your seeds, even with support. Never enter them on a website.
-
 ## Recovery
 
 1. **[Download](https://github.com/QubicSwap/qubic-snap-recovery/actions/workflows/build.yml) and [verify](#verify-your-download)** the file for Apple Silicon, Linux x64 or Windows x64.
 2. **Disconnect from the internet.** Use a trusted computer with screen recording, terminal logging and clipboard sync off.
 3. **Run the file in a local terminal.** Type the words in order, separated by spaces, only at the hidden prompt. Pasting can leave a clipboard copy.
-4. **Press Enter** to reveal all five seeds. Write them down privately. Press **Enter** or **Esc** to clear and exit.
+4. **Press Enter** to reveal all five seeds. Write them down offline and keep them private. Press **Enter** or **Esc** to clear and exit.
 
 ## QubicSwap Desktop
 
@@ -72,6 +67,7 @@ Initial local builds used Apple Silicon, Xcode 27.1 and macOS SDK 27.0. Linux an
 
 - Checks the English BIP39 word list and checksum. Uses an empty passphrase and `m/44'/83293'/0'/0/i` for indices 0–4. Converts each key to base 26 and left-pads with `z`.
 - Excludes imported keys, unrelated hardware wallets and other derivation paths. No balance or activity lookup.
+- Your MetaMask phrase can also unlock assets on other networks. Keep it and your seeds off websites and out of support chats.
 - The tool makes no network requests, writes no wallet files and leaves the clipboard alone. Clearing the screen cannot erase logs or guarantee every copy is gone from memory.
 
 </details>
