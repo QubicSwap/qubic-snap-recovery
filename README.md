@@ -7,18 +7,10 @@ Recover the first **5 accounts** from the [Qubic MetaMask Snap](https://github.c
 ## Recovery
 
 1. **[Download](https://github.com/QubicSwap/qubic-snap-recovery/actions/workflows/build.yml) and [verify](#verify-your-download)** the file for Apple Silicon, Linux x64 or Windows x64.
-2. **Disconnect from the internet.** Use a trusted computer with screen recording, terminal logging and clipboard sync off.
+2. **Disconnect from the internet.** Use a trusted computer.
 3. **Run the file in a local terminal.** Type the words in order, separated by spaces, only at the hidden prompt. Pasting can leave a clipboard copy.
 4. **Press Enter** to reveal all five seeds. Write them down offline and keep them private. Press **Enter** or **Esc** to clear and exit.
-
-## QubicSwap Desktop
-
-| Import | Choose |
-| --- | --- |
-| First account | **Use an existing wallet → Use a Qubic seed** |
-| More accounts | **Add account → Use existing** |
-
-A valid phrase can open the wrong wallet. **Check each address against your records**, then save a new encrypted backup.
+5. **Import each seed** into QubicSwap Wallet or another trusted Qubic wallet. Never paste it anywhere else. Anyone with that seed can move funds from that account.
 
 ## Verify your download
 
