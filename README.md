@@ -4,20 +4,26 @@ Recover the first **5 accounts** from the [Qubic MetaMask Snap](https://github.c
 
 **12 or 24 English words → 5 private Qubic seeds** · 55 letters each
 
+## Download
+
+- **[Download for Mac](https://github.com/QubicSwap/qubic-snap-recovery/releases/download/v0.1.0/qubic-snap-recovery-macos-arm64.zip)** · Apple Silicon (M-series)
+- **[Download for Windows](https://github.com/QubicSwap/qubic-snap-recovery/releases/download/v0.1.0/qubic-snap-recovery-windows-x64.zip)** · x64
+- **[Download for Linux](https://github.com/QubicSwap/qubic-snap-recovery/releases/download/v0.1.0/qubic-snap-recovery-linux-x64.zip)** · x64
+
 ## Recovery
 
-1. **[Download](https://github.com/QubicSwap/qubic-snap-recovery/actions/workflows/build.yml) and [verify](#verify-your-download)** the file for Apple Silicon, Linux x64 or Windows x64.
+1. **Unzip your download** and [verify the app](#verify-your-download). The `.sha256` file is for verification only.
 2. **Disconnect from the internet.** Use a trusted computer.
-3. **Run the file in a local terminal.** Type the words in order, separated by spaces, only at the hidden prompt. Pasting can leave a clipboard copy.
+3. **Run the app in a local terminal.** Type the words in order, separated by spaces, only at the hidden prompt. Pasting can leave a clipboard copy.
 4. **Press Enter** to reveal all five seeds. Write them down offline and keep them private. Press **Enter** or **Esc** to clear and exit.
 5. **Import each seed** into QubicSwap Wallet or another trusted Qubic wallet. Never paste it anywhere else. Anyone with that seed can move funds from that account.
 
 ## Verify your download
 
 <details>
-<summary><strong>Get the executable and check its SHA-256</strong></summary>
+<summary><strong>Check the app’s SHA-256</strong></summary>
 
-Sign in to GitHub and open a successful [build](https://github.com/QubicSwap/qubic-snap-recovery/actions/workflows/build.yml). Under **Artifacts**, download and unzip your platform’s file. Run the command below in that folder.
+Open a terminal in the unzipped folder and run the command for your computer.
 
 | Platform | Command |
 | --- | --- |
@@ -25,7 +31,7 @@ Sign in to GitHub and open a successful [build](https://github.com/QubicSwap/qub
 | Linux x64 | `sha256sum qubic-snap-recovery-linux-x64` |
 | Windows PowerShell | `Get-FileHash .\qubic-snap-recovery-windows-x64.exe -Algorithm SHA256` |
 
-Compare the full hash with an independent rebuild of the same commit and platform. **Stop if they differ.** The bundled checksum checks integrity only. There’s no publisher signature.
+Compare the full hash with the one for your computer in the [v0.1.0 release notes](https://github.com/QubicSwap/qubic-snap-recovery/releases/tag/v0.1.0). **Stop if they differ.** The bundled `.sha256` file checks integrity only. There’s no publisher signature.
 
 On macOS or Linux, use `chmod +x <filename>` if needed.
 
@@ -34,7 +40,7 @@ On macOS or Linux, use `chmod +x <filename>` if needed.
 <details>
 <summary><strong>Reproduce a build</strong></summary>
 
-Match the [workflow](.github/workflows/build.yml) compiler, linker and SDK. Use Bash, or Git Bash with x64 Visual Studio tools and the Windows SDK.
+Check out `v0.1.0` and match the [workflow](.github/workflows/build.yml) compiler, linker and SDK. Use Bash, or Git Bash with x64 Visual Studio tools and the Windows SDK. Compare the rebuilt executable’s SHA-256 with your download.
 
 ```sh
 rustup toolchain install 1.99.0 --profile minimal
