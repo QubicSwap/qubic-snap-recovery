@@ -1,46 +1,50 @@
 # Qubic Snap Recovery
 
-Recover the first **5 accounts** from the [Qubic MetaMask Snap](https://github.com/qubic/qubic-mm-snap) offline.
-
-**12 or 24 English words → 5 private Qubic seeds** · 55 letters each
+Recover your first **5 Qubic Snap accounts** offline with your MetaMask recovery phrase.
 
 ## Download
 
-- **[Download for Mac](https://github.com/QubicSwap/qubic-snap-recovery/releases/download/v0.1.0/qubic-snap-recovery-macos-arm64.zip)** · Apple Silicon (M-series)
-- **[Download for Windows](https://github.com/QubicSwap/qubic-snap-recovery/releases/download/v0.1.0/qubic-snap-recovery-windows-x64.zip)** · x64
-- **[Download for Linux](https://github.com/QubicSwap/qubic-snap-recovery/releases/download/v0.1.0/qubic-snap-recovery-linux-x64.zip)** · x64
+**[Mac (Apple Silicon)](https://github.com/QubicSwap/qubic-snap-recovery/releases/download/v0.1.0/qubic-snap-recovery-macos-arm64.zip)** · **[Windows x64](https://github.com/QubicSwap/qubic-snap-recovery/releases/download/v0.1.0/qubic-snap-recovery-windows-x64.zip)** · **[Linux x64](https://github.com/QubicSwap/qubic-snap-recovery/releases/download/v0.1.0/qubic-snap-recovery-linux-x64.zip)**
 
 ## Recovery
 
-1. **Unzip your download** and [verify the app](#verify-your-download). The `.sha256` file is for verification only.
-2. **Disconnect from the internet.** Use a trusted computer.
-3. **Run the app in a local terminal.** Type the words in order, separated by spaces, only at the hidden prompt. Pasting can leave a clipboard copy.
-4. **Press Enter** to reveal all five seeds. Write them down offline and keep them private. Press **Enter** or **Esc** to clear and exit.
-5. **Import each seed** into QubicSwap Wallet or another trusted Qubic wallet. Never paste it anywhere else. Anyone with that seed can move funds from that account.
+1. Unzip and [verify the app](#verify-your-download) on a trusted computer.
+2. **Disconnect from the internet.** Run the app in a terminal.
+3. Type your **12 or 24 English words** in order, separated by spaces. Input stays hidden.
+4. Press **Enter** to reveal five 55-letter seeds. Write them down, then press **Esc** to clear and exit.
+5. Import each seed into **QubicSwap Wallet** or another trusted Qubic wallet. Verify each address.
+
+**Never share your phrase or seeds.** Anyone with a seed can move that account’s funds.
 
 ## Verify your download
 
 <details>
-<summary><strong>Check the app’s SHA-256</strong></summary>
+<summary>Check and run the app</summary>
 
-Open a terminal in the unzipped folder and run the command for your computer.
+In the unzipped folder, run the first command for your system. Compare the full SHA-256 with the [release notes](https://github.com/QubicSwap/qubic-snap-recovery/releases/tag/v0.1.0). **Only run the second command if they match and you’re offline.**
 
-| Platform | Command |
+| System | 1. Verify → 2. Run offline |
 | --- | --- |
-| Apple Silicon | `shasum -a 256 qubic-snap-recovery-macos-arm64` |
-| Linux x64 | `sha256sum qubic-snap-recovery-linux-x64` |
-| Windows PowerShell | `Get-FileHash .\qubic-snap-recovery-windows-x64.exe -Algorithm SHA256` |
+| Mac | `shasum -a 256 qubic-snap-recovery-macos-arm64`<br>`./qubic-snap-recovery-macos-arm64` |
+| Windows (PowerShell) | `Get-FileHash .\qubic-snap-recovery-windows-x64.exe -Algorithm SHA256`<br>`.\qubic-snap-recovery-windows-x64.exe` |
+| Linux | `sha256sum qubic-snap-recovery-linux-x64`<br>`./qubic-snap-recovery-linux-x64` |
 
-Compare the full hash with the one for your computer in the [v0.1.0 release notes](https://github.com/QubicSwap/qubic-snap-recovery/releases/tag/v0.1.0). **Stop if they differ.** The bundled `.sha256` file checks integrity only. There’s no publisher signature.
-
-On macOS or Linux, use `chmod +x <filename>` if needed.
+On Mac or Linux, use `chmod +x <filename>` if needed. The included `.sha256` file checks integrity only. There’s no publisher signature.
 
 </details>
 
 <details>
-<summary><strong>Reproduce a build</strong></summary>
+<summary>Compatibility and privacy</summary>
 
-Check out `v0.1.0` and match the [workflow](.github/workflows/build.yml) compiler, linker and SDK. Use Bash, or Git Bash with x64 Visual Studio tools and the Windows SDK. Compare the rebuilt executable’s SHA-256 with your download.
+- English BIP39 with no passphrase. [Qubic Snap](https://github.com/qubic/qubic-mm-snap/blob/main/src/privateKey.js) path `m/44'/83293'/0'/0/i`, indices 0–4. Imported keys and other paths are excluded.
+- No network requests, balance checks or wallet files. Your phrase can unlock other networks’ assets. Clipboard history and terminal logs can retain secrets after exit.
+
+</details>
+
+<details>
+<summary>Reproduce the build</summary>
+
+Use `v0.1.0` and the [release toolchain](https://github.com/QubicSwap/qubic-snap-recovery/actions/runs/49615175467). Windows requires Git Bash, x64 Visual Studio tools and the Windows SDK.
 
 ```sh
 rustup toolchain install 1.99.0 --profile minimal
@@ -48,26 +52,14 @@ rustup override set 1.99.0
 cargo test --locked
 ```
 
-| Target | Command |
+| System | Build |
 | --- | --- |
-| Apple Silicon | `./build.sh aarch64-apple-darwin` |
-| Linux x64 | `rustup target add x86_64-unknown-linux-musl && ./build.sh x86_64-unknown-linux-musl` |
-| Windows x64 | `./build.sh x86_64-pc-windows-msvc` |
+| Mac | `./build.sh aarch64-apple-darwin` |
+| Windows | `./build.sh x86_64-pc-windows-msvc` |
+| Linux | `rustup target add x86_64-unknown-linux-musl && ./build.sh x86_64-unknown-linux-musl` |
 
-The [script](build.sh) fetches locked dependencies, builds twice offline in fresh directories and compares every byte before writing the executable and SHA-256 to `dist/`. Matching builds alone cannot prove the software is safe.
-
-Initial local builds used Apple Silicon, Xcode 27.1 and macOS SDK 27.0. Linux and Windows used Rust’s bundled linker. For Windows cross-builds, install the target with `rustup target add` and set `LIB` to the semicolon-separated x64 CRT, SDK UM and UCRT library directories (MSVC 14.44, SDK 10.0.26100).
+[build.sh](build.sh) builds twice offline and checks for identical executables. Compare the SHA-256 in `dist/` with your download.
 
 </details>
 
-<details>
-<summary><strong>Compatibility and privacy</strong></summary>
-
-- Checks the English BIP39 word list and checksum. Uses an empty passphrase and `m/44'/83293'/0'/0/i` for indices 0–4. Converts each key to base 26 and left-pads with `z`.
-- Excludes imported keys, unrelated hardware wallets and other derivation paths. No balance or activity lookup.
-- Your MetaMask phrase can also unlock assets on other networks. Keep it and your seeds off websites and out of support chats.
-- The tool makes no network requests, writes no wallet files and leaves the clipboard alone. Clearing the screen cannot erase logs or guarantee every copy is gone from memory.
-
-</details>
-
-[Source](src/main.rs) · [Public test vectors](src/tests.rs) · [Snap derivation](https://github.com/qubic/qubic-mm-snap/blob/main/src/privateKey.js)
+[Source](src/main.rs) · [Test vectors](src/tests.rs) · [Build workflow](.github/workflows/build.yml)
